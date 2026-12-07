@@ -3,6 +3,7 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/build" />
     </content>
     <orderEntry type="jdk" jdkName="D:\Obrázky\Dokumenty\GitHub\snake_game\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
