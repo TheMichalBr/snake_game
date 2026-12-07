@@ -3,6 +3,7 @@ import random
 import json
 import math
 import os
+import sys
 import ctypes
 from collections import deque
 
@@ -29,7 +30,11 @@ BONUS_KAZDYCH = 5         # po kolika bodech se objeví bonus
 BONUS_DOBA = 50           # kolik kroků bonus vydrží
 BONUS_BODY = 3
 
-SLOZKA = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    SLOZKA = os.path.dirname(sys.executable)  # složka, kde leží .exe
+else:
+    SLOZKA = os.path.dirname(os.path.abspath(__file__))  # složka, kde leží .py
+
 SOUBOR_SKORE = os.path.join(SLOZKA, "snake_highscore.json")
 
 SMERY = {
@@ -720,7 +725,8 @@ if __name__ == "__main__":
     okno = tk.Tk()
     okno.withdraw()   # schováme okno, ať při změně titulku nebliká
     try:
-        okno.iconbitmap(os.path.join(SLOZKA, "snake.ico"))
+        ikona_slozka = getattr(sys, "_MEIPASS", SLOZKA)
+        okno.iconbitmap(os.path.join(ikona_slozka, "Snake.ico"))
     except Exception:
         pass   # bez ikony hra poběží taky
     SnakeGame(okno)
